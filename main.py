@@ -17,8 +17,8 @@ the joke that lands without explaining itself.
 
 from pathlib import Path
 
-# (line, charm, originality, memorability, doable_today, brevity, penalty)
-# Scores are 0-10; penalty subtracts for generic / familiar / filler.
+# Candidate scores (0-10): charm, originality, memorability,
+# doable_today, brevity; penalty subtracts for generic/filler ideas.
 CANDIDATES = [
     ("Pocket Archaeology Day: excavate every coat pocket; spend, wear, or gift one treasure and thank past-you.",
      9.5, 9.5, 9.5, 9.5, 9.0, 0.0),
@@ -68,7 +68,10 @@ WINNER = max(CANDIDATES, key=score)[0]
 
 
 def main():
-    assert 1 <= len(WINNER) <= 140 and WINNER.strip()
+    # Self-check before writing: exactly one line, 1-140 characters.
+    assert 1 <= len(WINNER) <= 140, f"winner length {len(WINNER)} out of 1-140"
+    assert "\n" not in WINNER and "\r" not in WINNER, "winner must be single-line"
+    assert WINNER.strip() == WINNER and WINNER.strip(), "winner must be non-blank"
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(WINNER, encoding="utf-8")
